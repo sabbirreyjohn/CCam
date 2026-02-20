@@ -6,6 +6,7 @@ import com.ccam.core.domain.model.ApiStatus
 import com.ccam.core.domain.model.Camera
 import com.ccam.core.domain.usecase.GetCamerasUseCase
 import com.ccam.core.domain.usecase.RefreshCamerasUseCase
+import com.ccam.core.ui.util.CameraCategory
 import com.ccam.core.ui.util.formatTimestamp
 import com.ccam.core.ui.util.locationNameFor
 import java.time.OffsetDateTime
@@ -38,6 +39,7 @@ class CameraGridViewModel @Inject constructor(
     private val _isRefreshing = MutableStateFlow(false)
     private val _apiStatus = MutableStateFlow(ApiStatus.UNKNOWN)
     private val _lastUpdatedAt = MutableStateFlow<String?>(null)
+    private val _activeCategory = MutableStateFlow(CameraCategory.ALL)
 
     private var autoRefreshJob: Job? = null
 
@@ -60,6 +62,7 @@ class CameraGridViewModel @Inject constructor(
 
         _searchQuery.onEach { updateSuccessState() }.launchIn(viewModelScope)
         _lastUpdatedAt.onEach { updateSuccessState() }.launchIn(viewModelScope)
+        _activeCategory.onEach { updateSuccessState() }.launchIn(viewModelScope)
     }
 
     private fun updateSuccessState() {
@@ -71,13 +74,18 @@ class CameraGridViewModel @Inject constructor(
             locationNameFor(camera.cameraId).contains(query, ignoreCase = true)
         }
 
+        val category = _activeCategory.value
+        val categoryFiltered = if (category == CameraCategory.ALL) filtered
+        else filtered.filter { category.matches(it.cameraId) }
+
         _uiState.value = CameraGridUiState.Success(
             cameras = cameras,
-            filteredCameras = filtered,
+            filteredCameras = categoryFiltered,
             searchQuery = query,
             isRefreshing = _isRefreshing.value,
             apiStatus = _apiStatus.value,
-            lastUpdatedAt = _lastUpdatedAt.value
+            lastUpdatedAt = _lastUpdatedAt.value,
+            activeCategory = category
         )
     }
 
@@ -97,6 +105,10 @@ class CameraGridViewModel @Inject constructor(
 
     fun onSearchQueryChange(query: String) {
         _searchQuery.value = query
+    }
+
+    fun onCategoryChanged(category: CameraCategory) {
+        _activeCategory.value = category
     }
 
     private fun startAutoRefresh() {
