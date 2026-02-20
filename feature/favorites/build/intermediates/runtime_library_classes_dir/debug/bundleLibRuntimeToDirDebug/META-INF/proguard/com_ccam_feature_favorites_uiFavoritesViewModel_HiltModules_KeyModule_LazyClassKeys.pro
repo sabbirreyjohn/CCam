@@ -1,0 +1,2 @@
+-keep,allowobfuscation,allowshrinking class com.ccam.feature.favorites.ui.FavoritesViewModel
+-keep,allowobfuscation,allowshrinking class com.ccam.feature.favorites.ui.FavoritesViewModel

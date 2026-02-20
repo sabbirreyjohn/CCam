@@ -1,0 +1,25 @@
+R_DEF: Internal format may change without notice
+local
+drawable ic_launcher_background
+drawable ic_launcher_foreground
+mipmap ic_launcher
+mipmap ic_launcher_round
+string app_name
+string camera_id
+string error_loading
+string last_updated
+string loading
+string location
+string no_favorites
+string refresh
+string resolution
+string retry
+string search_cameras
+string share
+string status_live
+string status_offline
+string tab_cameras
+string tab_favorites
+string tab_map
+string toggle_favorite
+style Theme.CCam

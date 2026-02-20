@@ -1,0 +1,2 @@
+-keep,allowobfuscation,allowshrinking class com.ccam.feature.detail.ui.CameraDetailViewModel
+-keep,allowobfuscation,allowshrinking class com.ccam.feature.detail.ui.CameraDetailViewModel

@@ -1,0 +1,2 @@
+-keep,allowobfuscation,allowshrinking class com.ccam.feature.map.ui.MapViewModel
+-keep,allowobfuscation,allowshrinking class com.ccam.feature.map.ui.MapViewModel

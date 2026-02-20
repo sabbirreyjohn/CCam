@@ -1,0 +1,2 @@
+-keep,allowobfuscation,allowshrinking class com.ccam.feature.cameras.ui.CameraGridViewModel
+-keep,allowobfuscation,allowshrinking class com.ccam.feature.cameras.ui.CameraGridViewModel
