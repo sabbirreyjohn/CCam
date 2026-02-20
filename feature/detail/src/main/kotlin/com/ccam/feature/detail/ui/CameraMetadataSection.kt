@@ -18,6 +18,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.ccam.core.domain.model.Camera
+import com.ccam.core.ui.util.formatTimestamp
+import com.ccam.core.ui.util.locationNameFor
 
 @Composable
 fun CameraMetadataSection(
@@ -30,7 +32,7 @@ fun CameraMetadataSection(
             .padding(16.dp)
     ) {
         Text(
-            text = "Camera ${camera.cameraId}",
+            text = locationNameFor(camera.cameraId),
             style = MaterialTheme.typography.titleLarge,
             modifier = Modifier.padding(bottom = 12.dp)
         )
@@ -52,7 +54,7 @@ fun CameraMetadataSection(
         MetadataRow(
             icon = { Icon(Icons.Filled.Schedule, contentDescription = null) },
             label = "Last updated",
-            value = camera.timestamp
+            value = formatTimestamp(camera.timestamp)
         )
     }
 }

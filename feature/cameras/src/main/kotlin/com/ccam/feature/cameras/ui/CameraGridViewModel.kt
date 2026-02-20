@@ -6,6 +6,9 @@ import com.ccam.core.domain.model.ApiStatus
 import com.ccam.core.domain.model.Camera
 import com.ccam.core.domain.usecase.GetCamerasUseCase
 import com.ccam.core.domain.usecase.RefreshCamerasUseCase
+import com.ccam.core.ui.util.formatTimestamp
+import com.ccam.core.ui.util.locationNameFor
+import java.time.OffsetDateTime
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -34,6 +37,7 @@ class CameraGridViewModel @Inject constructor(
     private val _searchQuery = MutableStateFlow("")
     private val _isRefreshing = MutableStateFlow(false)
     private val _apiStatus = MutableStateFlow(ApiStatus.UNKNOWN)
+    private val _lastUpdatedAt = MutableStateFlow<String?>(null)
 
     private var autoRefreshJob: Job? = null
 
@@ -55,20 +59,25 @@ class CameraGridViewModel @Inject constructor(
             .launchIn(viewModelScope)
 
         _searchQuery.onEach { updateSuccessState() }.launchIn(viewModelScope)
+        _lastUpdatedAt.onEach { updateSuccessState() }.launchIn(viewModelScope)
     }
 
     private fun updateSuccessState() {
         val cameras = _cameras.value
         val query = _searchQuery.value
         val filtered = if (query.isBlank()) cameras
-        else cameras.filter { it.cameraId.contains(query, ignoreCase = true) }
+        else cameras.filter { camera ->
+            camera.cameraId.contains(query, ignoreCase = true) ||
+            locationNameFor(camera.cameraId).contains(query, ignoreCase = true)
+        }
 
         _uiState.value = CameraGridUiState.Success(
             cameras = cameras,
             filteredCameras = filtered,
             searchQuery = query,
             isRefreshing = _isRefreshing.value,
-            apiStatus = _apiStatus.value
+            apiStatus = _apiStatus.value,
+            lastUpdatedAt = _lastUpdatedAt.value
         )
     }
 
@@ -78,6 +87,9 @@ class CameraGridViewModel @Inject constructor(
             updateSuccessState()
             val result = refreshCamerasUseCase()
             _apiStatus.value = if (result.isSuccess) ApiStatus.HEALTHY else ApiStatus.OFFLINE
+            if (result.isSuccess) {
+                _lastUpdatedAt.value = formatTimestamp(OffsetDateTime.now().toString())
+            }
             _isRefreshing.value = false
             updateSuccessState()
         }

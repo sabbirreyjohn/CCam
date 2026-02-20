@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.foundation.lazy.staggeredgrid.LazyVerticalStaggeredGrid
 import androidx.compose.foundation.lazy.staggeredgrid.StaggeredGridCells
 import androidx.compose.foundation.lazy.staggeredgrid.items
@@ -43,7 +44,21 @@ fun CameraGridScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("CCam") },
+                title = {
+                    Column {
+                        Text("CCam")
+                        val state = uiState
+                        if (state is CameraGridUiState.Success) {
+                            state.lastUpdatedAt?.let { updated ->
+                                Text(
+                                    text = "Updated $updated",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+                        }
+                    }
+                },
                 actions = {
                     val state = uiState
                     if (state is CameraGridUiState.Success) {

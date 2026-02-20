@@ -11,12 +11,10 @@ import androidx.hilt.work.WorkerFactoryModule_ProvideFactoryFactory;
 import androidx.lifecycle.SavedStateHandle;
 import androidx.lifecycle.ViewModel;
 import androidx.work.ListenableWorker;
-import androidx.work.WorkManager;
 import androidx.work.WorkerParameters;
 import com.ccam.core.data.di.DataModule_Companion_ProvideCameraDaoFactory;
 import com.ccam.core.data.di.DataModule_Companion_ProvideDatabaseFactory;
 import com.ccam.core.data.di.DataModule_Companion_ProvideFavoriteDaoFactory;
-import com.ccam.core.data.di.DataModule_Companion_ProvideWorkManagerFactory;
 import com.ccam.core.data.di.UseCaseModule_ProvideGetCameraByIdUseCaseFactory;
 import com.ccam.core.data.di.UseCaseModule_ProvideGetCamerasUseCaseFactory;
 import com.ccam.core.data.di.UseCaseModule_ProvideGetFavoritesUseCaseFactory;
@@ -605,8 +603,6 @@ public final class DaggerCcamApplication_HiltComponents_SingletonC {
 
     private Provider<OkHttpClient> provideOkHttpClientProvider;
 
-    private Provider<WorkManager> provideWorkManagerProvider;
-
     private Provider<WorkManagerScheduler> workManagerSchedulerProvider;
 
     private Provider<CcamDatabase> provideDatabaseProvider;
@@ -663,27 +659,26 @@ public final class DaggerCcamApplication_HiltComponents_SingletonC {
     @SuppressWarnings("unchecked")
     private void initialize(final ApplicationContextModule applicationContextModuleParam) {
       this.provideOkHttpClientProvider = DoubleCheck.provider(new SwitchingProvider<OkHttpClient>(singletonCImpl, 0));
-      this.provideWorkManagerProvider = DoubleCheck.provider(new SwitchingProvider<WorkManager>(singletonCImpl, 2));
       this.workManagerSchedulerProvider = DoubleCheck.provider(new SwitchingProvider<WorkManagerScheduler>(singletonCImpl, 1));
-      this.provideDatabaseProvider = DoubleCheck.provider(new SwitchingProvider<CcamDatabase>(singletonCImpl, 5));
-      this.provideJsonProvider = DoubleCheck.provider(new SwitchingProvider<Json>(singletonCImpl, 8));
-      this.provideRetrofitProvider = DoubleCheck.provider(new SwitchingProvider<Retrofit>(singletonCImpl, 7));
-      this.provideTrafficCameraApiServiceProvider = DoubleCheck.provider(new SwitchingProvider<TrafficCameraApiService>(singletonCImpl, 6));
-      this.cameraRepositoryImplProvider = new SwitchingProvider<>(singletonCImpl, 4);
+      this.provideDatabaseProvider = DoubleCheck.provider(new SwitchingProvider<CcamDatabase>(singletonCImpl, 4));
+      this.provideJsonProvider = DoubleCheck.provider(new SwitchingProvider<Json>(singletonCImpl, 7));
+      this.provideRetrofitProvider = DoubleCheck.provider(new SwitchingProvider<Retrofit>(singletonCImpl, 6));
+      this.provideTrafficCameraApiServiceProvider = DoubleCheck.provider(new SwitchingProvider<TrafficCameraApiService>(singletonCImpl, 5));
+      this.cameraRepositoryImplProvider = new SwitchingProvider<>(singletonCImpl, 3);
       this.bindCameraRepositoryProvider = DoubleCheck.provider((Provider) cameraRepositoryImplProvider);
-      this.cameraRefreshWorker_AssistedFactoryProvider = SingleCheck.provider(new SwitchingProvider<CameraRefreshWorker_AssistedFactory>(singletonCImpl, 3));
-      this.favoritesRepositoryImplProvider = new SwitchingProvider<>(singletonCImpl, 10);
+      this.cameraRefreshWorker_AssistedFactoryProvider = SingleCheck.provider(new SwitchingProvider<CameraRefreshWorker_AssistedFactory>(singletonCImpl, 2));
+      this.favoritesRepositoryImplProvider = new SwitchingProvider<>(singletonCImpl, 9);
       this.bindFavoritesRepositoryProvider = DoubleCheck.provider((Provider) favoritesRepositoryImplProvider);
-      this.provideGetCamerasUseCaseProvider = DoubleCheck.provider(new SwitchingProvider<GetCamerasUseCase>(singletonCImpl, 9));
-      this.provideRefreshCamerasUseCaseProvider = DoubleCheck.provider(new SwitchingProvider<RefreshCamerasUseCase>(singletonCImpl, 11));
-      this.provideGetFavoritesUseCaseProvider = DoubleCheck.provider(new SwitchingProvider<GetFavoritesUseCase>(singletonCImpl, 12));
-      this.provideToggleFavoriteUseCaseProvider = DoubleCheck.provider(new SwitchingProvider<ToggleFavoriteUseCase>(singletonCImpl, 13));
-      this.provideGetCameraByIdUseCaseProvider = DoubleCheck.provider(new SwitchingProvider<GetCameraByIdUseCase>(singletonCImpl, 14));
+      this.provideGetCamerasUseCaseProvider = DoubleCheck.provider(new SwitchingProvider<GetCamerasUseCase>(singletonCImpl, 8));
+      this.provideRefreshCamerasUseCaseProvider = DoubleCheck.provider(new SwitchingProvider<RefreshCamerasUseCase>(singletonCImpl, 10));
+      this.provideGetFavoritesUseCaseProvider = DoubleCheck.provider(new SwitchingProvider<GetFavoritesUseCase>(singletonCImpl, 11));
+      this.provideToggleFavoriteUseCaseProvider = DoubleCheck.provider(new SwitchingProvider<ToggleFavoriteUseCase>(singletonCImpl, 12));
+      this.provideGetCameraByIdUseCaseProvider = DoubleCheck.provider(new SwitchingProvider<GetCameraByIdUseCase>(singletonCImpl, 13));
     }
 
     @Override
-    public void injectCcamApplication(CcamApplication arg0) {
-      injectCcamApplication2(arg0);
+    public void injectCcamApplication(CcamApplication ccamApplication) {
+      injectCcamApplication2(ccamApplication);
     }
 
     @Override
@@ -726,12 +721,9 @@ public final class DaggerCcamApplication_HiltComponents_SingletonC {
           return (T) NetworkModule_ProvideOkHttpClientFactory.provideOkHttpClient();
 
           case 1: // com.ccam.core.data.work.WorkManagerScheduler 
-          return (T) new WorkManagerScheduler(singletonCImpl.provideWorkManagerProvider.get());
+          return (T) new WorkManagerScheduler(ApplicationContextModule_ProvideContextFactory.provideContext(singletonCImpl.applicationContextModule));
 
-          case 2: // androidx.work.WorkManager 
-          return (T) DataModule_Companion_ProvideWorkManagerFactory.provideWorkManager(ApplicationContextModule_ProvideContextFactory.provideContext(singletonCImpl.applicationContextModule));
-
-          case 3: // com.ccam.core.data.work.CameraRefreshWorker_AssistedFactory 
+          case 2: // com.ccam.core.data.work.CameraRefreshWorker_AssistedFactory 
           return (T) new CameraRefreshWorker_AssistedFactory() {
             @Override
             public CameraRefreshWorker create(Context appContext, WorkerParameters params) {
@@ -739,37 +731,37 @@ public final class DaggerCcamApplication_HiltComponents_SingletonC {
             }
           };
 
-          case 4: // com.ccam.core.data.repository.CameraRepositoryImpl 
+          case 3: // com.ccam.core.data.repository.CameraRepositoryImpl 
           return (T) new CameraRepositoryImpl(singletonCImpl.cameraDao(), singletonCImpl.provideTrafficCameraApiServiceProvider.get());
 
-          case 5: // com.ccam.core.data.local.db.CcamDatabase 
+          case 4: // com.ccam.core.data.local.db.CcamDatabase 
           return (T) DataModule_Companion_ProvideDatabaseFactory.provideDatabase(ApplicationContextModule_ProvideContextFactory.provideContext(singletonCImpl.applicationContextModule));
 
-          case 6: // com.ccam.core.network.api.TrafficCameraApiService 
+          case 5: // com.ccam.core.network.api.TrafficCameraApiService 
           return (T) NetworkModule_ProvideTrafficCameraApiServiceFactory.provideTrafficCameraApiService(singletonCImpl.provideRetrofitProvider.get());
 
-          case 7: // retrofit2.Retrofit 
+          case 6: // retrofit2.Retrofit 
           return (T) NetworkModule_ProvideRetrofitFactory.provideRetrofit(singletonCImpl.provideOkHttpClientProvider.get(), singletonCImpl.provideJsonProvider.get());
 
-          case 8: // kotlinx.serialization.json.Json 
+          case 7: // kotlinx.serialization.json.Json 
           return (T) NetworkModule_ProvideJsonFactory.provideJson();
 
-          case 9: // com.ccam.core.domain.usecase.GetCamerasUseCase 
+          case 8: // com.ccam.core.domain.usecase.GetCamerasUseCase 
           return (T) UseCaseModule_ProvideGetCamerasUseCaseFactory.provideGetCamerasUseCase(singletonCImpl.bindCameraRepositoryProvider.get(), singletonCImpl.bindFavoritesRepositoryProvider.get());
 
-          case 10: // com.ccam.core.data.repository.FavoritesRepositoryImpl 
+          case 9: // com.ccam.core.data.repository.FavoritesRepositoryImpl 
           return (T) new FavoritesRepositoryImpl(singletonCImpl.favoriteDao());
 
-          case 11: // com.ccam.core.domain.usecase.RefreshCamerasUseCase 
+          case 10: // com.ccam.core.domain.usecase.RefreshCamerasUseCase 
           return (T) UseCaseModule_ProvideRefreshCamerasUseCaseFactory.provideRefreshCamerasUseCase(singletonCImpl.bindCameraRepositoryProvider.get());
 
-          case 12: // com.ccam.core.domain.usecase.GetFavoritesUseCase 
+          case 11: // com.ccam.core.domain.usecase.GetFavoritesUseCase 
           return (T) UseCaseModule_ProvideGetFavoritesUseCaseFactory.provideGetFavoritesUseCase(singletonCImpl.bindFavoritesRepositoryProvider.get());
 
-          case 13: // com.ccam.core.domain.usecase.ToggleFavoriteUseCase 
+          case 12: // com.ccam.core.domain.usecase.ToggleFavoriteUseCase 
           return (T) UseCaseModule_ProvideToggleFavoriteUseCaseFactory.provideToggleFavoriteUseCase(singletonCImpl.bindFavoritesRepositoryProvider.get());
 
-          case 14: // com.ccam.core.domain.usecase.GetCameraByIdUseCase 
+          case 13: // com.ccam.core.domain.usecase.GetCameraByIdUseCase 
           return (T) UseCaseModule_ProvideGetCameraByIdUseCaseFactory.provideGetCameraByIdUseCase(singletonCImpl.bindCameraRepositoryProvider.get());
 
           default: throw new AssertionError(id);

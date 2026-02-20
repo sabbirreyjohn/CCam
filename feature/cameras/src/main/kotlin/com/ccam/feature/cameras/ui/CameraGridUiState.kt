@@ -10,7 +10,8 @@ sealed interface CameraGridUiState {
         val filteredCameras: List<Camera>,
         val searchQuery: String,
         val isRefreshing: Boolean,
-        val apiStatus: ApiStatus
+        val apiStatus: ApiStatus,
+        val lastUpdatedAt: String? = null
     ) : CameraGridUiState
     data class Error(val message: String) : CameraGridUiState
 }

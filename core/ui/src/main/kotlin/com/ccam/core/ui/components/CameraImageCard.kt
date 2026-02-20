@@ -23,6 +23,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import com.ccam.core.domain.model.Camera
+import com.ccam.core.ui.util.locationNameFor
 
 @Composable
 fun CameraImageCard(
@@ -48,9 +49,9 @@ fun CameraImageCard(
                     .clip(RoundedCornerShape(topStart = 12.dp, topEnd = 12.dp))
             )
 
-            // Camera ID badge
+            // Camera location badge
             Text(
-                text = camera.cameraId,
+                text = locationNameFor(camera.cameraId),
                 style = MaterialTheme.typography.labelSmall,
                 color = Color.White,
                 modifier = Modifier
